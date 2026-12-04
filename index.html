@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="دستیار هوشمند شخصی بهنام">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>BEHNAM AI</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--line:#263750;--txt:#edf4ff;--muted:#9aabc2;--blue:#67b7ff;--green:#65d6ad}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(160deg,#101d31,#0b1220 55%);color:var(--txt);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+    .app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;gap:12px;padding:8px 2px 18px}
+    .logo{width:48px;height:48px;border-radius:15px;background:#1c3554;display:grid;place-items:center;color:var(--blue);font-size:25px;border:1px solid #315477}
+    h1{font-size:20px;margin:0;letter-spacing:.4px} .sub{font-size:12px;color:var(--muted);margin-top:4px}
+    .status{margin-right:auto;font-size:11px;color:var(--green);border:1px solid #285849;background:#123329;padding:6px 9px;border-radius:20px}
+    .welcome{background:linear-gradient(135deg,#1a2d47,#142237);border:1px solid #2a4260;border-radius:20px;padding:18px;margin-bottom:14px}
+    .welcome h2{font-size:18px;margin:0 0 8px}.welcome p{font-size:13px;color:#c1cee0;line-height:1.9;margin:0}
+    .tabs{display:flex;gap:8px;margin:0 0 12px}.tab{flex:1;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px;border-radius:12px;font:inherit;font-size:13px}
+    .tab.active{background:#1b3655;color:#fff;border-color:#4779a8}
+    .panel{background:rgba(18,29,46,.92);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:380px;flex:1}
+    #chatView{display:flex;flex-direction:column;flex:1;min-height:380px}
+    .messages{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1;max-height:52vh;overflow:auto}
+    .msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.9;white-space:pre-wrap}
+    .bot{align-self:flex-start;background:#1b2a40;border:1px solid #2b405c;border-top-right-radius:4px}
+    .user{align-self:flex-end;background:#1c4770;border:1px solid #326b9d;border-top-left-radius:4px}
+    .composer{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+    input,textarea{min-width:0;flex:1;background:#0c1625;border:1px solid #2b405c;color:var(--txt);border-radius:12px;padding:12px;font:inherit;font-size:13px;outline:none}
+    input:focus,textarea:focus{border-color:var(--blue)} button{cursor:pointer;font:inherit}
+    .send{border:0;border-radius:12px;background:#3686c7;color:white;padding:0 16px;font-size:13px}
+    .tasks{padding:15px;display:none;flex-direction:column;gap:12px}
+    .taskrow{display:flex;gap:8px}.taskrow input{width:100%}
+    .add{border:0;background:#287c68;color:white;border-radius:12px;padding:0 15px}
+    .task{display:flex;align-items:center;gap:10px;background:#17263b;border:1px solid var(--line);padding:12px;border-radius:12px;font-size:13px}
+    .task span{flex:1;overflow-wrap:anywhere}.task.done span{text-decoration:line-through;color:var(--muted)}
+    .delete{background:transparent;border:0;color:#f19b9b;font-size:17px}
+    .hint{font-size:11px;color:var(--muted);line-height:1.8}
+    footer{text-align:center;color:#71839b;font-size:10px;padding:13px 0 2px}
+    .install{display:none;margin:0 0 12px;background:#163a35;border:1px solid #286b5d;color:#d7fff3;border-radius:12px;padding:11px;font-size:12px}
+    @media(min-width:600px){.app{padding-top:24px}.messages{max-height:58vh}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">✦</div>
+    <div><h1>BEHNAM AI</h1><div class="sub">دستیار هوشمند شخصی</div></div>
+    <div class="status">نسخه آزمایشی</div>
+  </header>
+  <div id="installNote" class="install">برای نصب، از منوی مرورگر گزینه «افزودن به صفحه اصلی» را انتخاب کن.</div>
+  <section class="welcome">
+    <h2>سلام بهنام 👋</h2>
+    <p>این اولین نسخه دستیار توست. فعلاً می‌توانی گفت‌وگوی آزمایشی انجام بدهی و کارهایت را ثبت کنی. اتصال به هوش مصنوعی آنلاین در مرحله بعد اضافه می‌شود.</p>
+  </section>
+  <nav class="tabs">
+    <button class="tab active" id="chatTab">گفت‌وگو</button>
+    <button class="tab" id="tasksTab">مدیریت کارها</button>
+  </nav>
+  <main class="panel">
+    <section id="chatView">
+      <div class="messages" id="messages">
+        <div class="msg bot">من نسخه اولیه BEHNAM AI هستم.\nمی‌توانی یک پیام آزمایشی بفرستی یا از بخش مدیریت کارها، وظایفت را ثبت کنی.\n\nهنوز به موتور هوش مصنوعی متصل نشده‌ام.</div>
+      </div>
+      <form class="composer" id="chatForm">
+        <input id="chatInput" autocomplete="off" placeholder="پیامت را بنویس..." aria-label="پیام">
+        <button class="send" type="submit">ارسال</button>
+      </form>
+    </section>
+    <section class="tasks" id="tasksView">
+      <div class="taskrow"><input id="taskInput" placeholder="مثلاً: تمرین درس هوش مصنوعی" maxlength="140"><button class="add" id="addTask">افزودن</button></div>
+      <div id="taskList"></div>
+      <div class="hint">کارها فقط در همین مرورگر و روی همین دستگاه ذخیره می‌شوند. برای همگام‌سازی بین دستگاه‌ها بعداً حساب کاربری و پایگاه داده اضافه می‌کنیم.</div>
+    </section>
+  </main>
+  <footer>BEHNAM AI · نسخه ۰.۱ · ساخته‌شده برای شروع</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const chatTab=$('chatTab'),tasksTab=$('tasksTab'),chatView=$('chatView'),tasksView=$('tasksView');
+function show(which){const c=which==='chat';chatView.style.display=c?'flex':'none';tasksView.style.display=c?'none':'flex';chatTab.classList.toggle('active',c);tasksTab.classList.toggle('active',!c)}
+chatTab.onclick=()=>show('chat');tasksTab.onclick=()=>show('tasks');
+function addMessage(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chatInput').value.trim();if(!v)return;addMessage(v,'user');$('chatInput').value='';setTimeout(()=>addMessage('پیامت دریافت شد. این پاسخ آزمایشی است؛ هنوز موتور هوش مصنوعی به برنامه وصل نشده. در مرحله بعد اتصال امن را راه‌اندازی می‌کنیم.','bot'),250)});
+let tasks=JSON.parse(localStorage.getItem('behnam_tasks')||'[]');
+function save(){localStorage.setItem('behnam_tasks',JSON.stringify(tasks));render()}
+function render(){const list=$('taskList');list.innerHTML='';if(!tasks.length){list.textContent='هنوز کاری ثبت نکرده‌ای.';list.className='hint';return}list.className='';tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.style.flex='0 0 auto';cb.onchange=()=>{tasks[i].done=cb.checked;save()};const span=document.createElement('span');span.textContent=t.text;const del=document.createElement('button');del.className='delete';del.textContent='×';del.onclick=()=>{tasks.splice(i,1);save()};row.append(cb,span,del);list.appendChild(row)})}
+function addTask(){const v=$('taskInput').value.trim();if(!v)return;tasks.unshift({text:v,done:false});$('taskInput').value='';save()}
+$('addTask').onclick=addTask;$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+$('installNote').style.display='block';
+</script>
+</body></html>
